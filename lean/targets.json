@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021956-FD0B-ErdosCoprimalityThresholdPrimeDensitiesSumToOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "da3945cf35a76702d1f7f044a43a94e58bd41811b747996fa3a776a4d2443ecb",
+      "source": {
+        "revision": "ce565f2e4510f6a0924ba52b1d49543de9c41fdf",
+        "path": "README.md",
+        "sha256": "87481778db0430c3fa08ebe6ba18e977cf22998ef1ef60b19c13e61877bb4609",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed page 200, final assertion of the paragraph beginning “I proved (unpublished)”.",
+        "prior_credit": "Paul Erdős stated both the individual density conjecture and this normalization for the collective coprimality threshold.\n埃尔德什同时提出了整体互素阈值在各素数处的密度猜想及其总和等于一的猜想。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Suppose the natural density $\\delta_p$ exists for every prime $p$. Is $\\sum_{p\\,\\mathrm{prime}}\\delta_p=1$?",
+          "title": "Erdős’s conjecture that the prime-value densities of the collective coprimality threshold sum to one",
+          "value": "This is the normalization of the distribution over prime threshold values, conditional on the existence of each individual density."
+        },
+        "zh": {
+          "statement": "假定每个素数 $p$ 所对应的自然密度 $\\delta_p$ 都存在。是否有 $\\sum_{p\\,\\mathrm{prime}}\\delta_p=1$？",
+          "title": "埃尔德什关于整体互素阈值的素数值密度之和为一的猜想",
+          "value": "在各个素数值的密度都存在的条件下，这项猜想询问这些密度合计是否为一。"
+        }
+      }
+    }
+  }
 }
