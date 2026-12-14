@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $h(n)$ be the least integer $m\\ge 2$ such that $\\gcd(2^n-1,3^n-1,\\ldots,m^n-1)=1$. The greatest common divisor is taken over the whole list.",
+      "id": "collective-threshold",
+      "lean_fragment": "let h (n : ℕ) : ℕ :=\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\#\\{1\\le n\\le X:h(n)=p\\}/X\\to\\delta_p$",
+      "id": "counting-frequency",
+      "lean_fragment": "let frequency (p X : ℕ) : ℝ :=\n  (((Finset.Icc 1 X).filter (fun n => h n = p)).card : ℝ) / (X : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, a natural density $\\delta_p$ of the exponents with threshold $p$ means that $\\#\\{1\\le n\\le X:h(n)=p\\}/X\\to\\delta_p$ as the positive integer $X$ tends to infinity.",
+      "id": "density-limit",
+      "lean_fragment": "Filter.Tendsto (frequency p.val) Filter.atTop (nhds (δ p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "假定每个素数 $p$ 所对应的自然密度 $\\delta_p$ 都存在。",
+      "id": "all-prime-densities",
+      "lean_fragment": "∀ δ : {p : ℕ // p.Prime} → ℝ,\n  (∀ p : {p : ℕ // p.Prime},\n    Filter.Tendsto (frequency p.val) Filter.atTop (nhds (δ p))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\sum_{p\\,\\mathrm{prime}}\\delta_p=1$?",
+      "id": "prime-density-sum",
+      "lean_fragment": "HasSum δ (1 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87f73349f17d6bd15cee92dad6d7838aa79d5698",
+  "reading": {
+    "en": {
+      "contribution": "This Lean target isolates the sum conjecture under the hypothesis that every individual density exists. A proof establishes normalization, and a disproof supplies a family of actual densities whose total falls short of one.",
+      "credit": "Paul Erdős stated both the individual density conjecture and the sum conjecture in Section II of Remarks on some problems in number theory, published in 1974.",
+      "motivation": "The collective coprimality threshold assigns a prime to each positive exponent. If every prime has a limiting frequency, the question is whether their combined density accounts for all positive exponents.",
+      "statement": "Suppose the natural density $\\delta_p$ exists for every prime $p$. Is $\\sum_{p\\,\\mathrm{prime}}\\delta_p=1$?",
+      "title": "Erdős’s conjecture that the prime-value densities of the collective coprimality threshold sum to one"
+    },
+    "zh": {
+      "contribution": "这一 Lean 目标以所有逐素数密度都存在为前提，单独陈述总和为一的断言。证明可确立归一性，否证可给出实际总和小于一的一族密度。",
+      "credit": "保罗·埃尔德什在 1974 年发表的《关于数论中若干问题的讨论》第二节提出了逐素数密度存在及其总和为一的猜想。",
+      "motivation": "每个正指数的整体互素阈值都是素数。若每种素数阈值都有极限频率，就可以问这些频率合计是否覆盖正整数的全部自然密度。",
+      "statement": "假定每个素数 $p$ 所对应的自然密度 $\\delta_p$ 都存在。是否有 $\\sum_{p\\,\\mathrm{prime}}\\delta_p=1$？",
+      "title": "埃尔德什关于整体互素阈值的素数值密度之和为一的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021956-FD0B-ErdosCoprimalityThresholdPrimeDensitiesSumToOne",
+  "review_scope": {
+    "boundary_cases": "n=1 有 h(1)=2，且对 n≥2 底数 2 的幂减一大于一，因此 h=2 的集合只有一个元素，密度为零。X=0 的总化商是单点，对 atTop 极限无影响。n=0 始终排除在计数外。",
+    "correspondence": {
+      "conclusion": "HasSum δ 1 表示遍历素数的有限部分和趋于实数一。各密度非负，按第 k 个素数截出的前缀在有限素数子集间共尾，恢复原刊按 qₖ 排列的级数。",
+      "correspondence": "双语题面均使用每个素数、正指数、闭截断、全列表最大公约数和密度和为一。Lean 中的素数子类型、两个局部定义、Tendsto 前件及 HasSum 后件逐一对应。",
+      "definitions": "对正自然数指数 n，h(n) 是使闭区间底数 2 至 m 上的整列幂减一共同最大公约数为一的最小右端点。每个阈值等于 p 的指数集合在 1 到 X 内的计数除以 X 给出截断频率。",
+      "hypotheses": "外层遍历从素数子类型到实数的密度族，只对逐个素数都满足普通自然密度极限的一族要求结论。极限可取零，且对每个素数单独求极限。",
+      "reviewer": "site-review-TZWXt3t1luwWV-nOqNzsfm7OH5Brv3f1MJGWMJtuHfs",
+      "scope": "冻结命题是条件归一化。与逐素数密度存在的独立子问合取后，借逐点极限的唯一性恢复原刊该段末句的完整肯定断言。证明给出条件下的和为一，否证给出一族真实密度且其和小于一。",
+      "source_statement": "Erdős 1974 年原刊第二节第 199 页定义 h。印刷第 200 页第 2 段先写 h(n)=qₖ 的密度 δₖ 存在尚未证明，末句明确猜测密度存在及从第一个素数起的密度和为一。本站提取其中在逐项密度存在时总和为一的断言。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，使用 Nat 上的 sInf、Finset.Icc 和 gcd、有限集筛选计数、实数除法、Filter.Tendsto 及 HasSum。原刊第 199 页的根数论证支撑阈值定义。外部的 Formal Conjectures 声明只用于范围比对。",
+    "domains": "底数、指数、最小端点与截断均用自然数。实际计数限定 1≤n≤X，趋向无穷的 X 最终为正。指标 p 遍历全部素数，密度、频率与和均为实数。",
+    "nonvacuity": "原刊第 199 页引理给每个正 n 的阈值提供 m=n+1。若最小阈值 m 是合数，其真因子已出现在此前的底数区间，先前的公因子也整除 m 的幂减一，矛盾。因而素数阈值覆盖所有正指数。逐项密度同时存在正是原刊另一子问。",
+    "preparer": "site-publication-87f73349f17d6bd15cee92dad6d7838aa79d5698",
+    "reviewer": "site-review-TZWXt3t1luwWV-nOqNzsfm7OH5Brv3f1MJGWMJtuHfs",
+    "source_sha256": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8",
+    "target_digest": "da3945cf35a76702d1f7f044a43a94e58bd41811b747996fa3a776a4d2443ecb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section II, printed page 200, final assertion of the paragraph beginning “I proved (unpublished)”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated both the individual density conjecture and this normalization for the collective coprimality threshold.\n埃尔德什同时提出了整体互素阈值在各素数处的密度猜想及其总和等于一的猜想。",
+    "revision": "87f73349f17d6bd15cee92dad6d7838aa79d5698",
+    "sha256": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8"
+  },
+  "source_digest": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8",
+  "sources": {
+    "README.md": {
+      "sha256": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h (n : ℕ) : ℕ :=\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}\nlet frequency (p X : ℕ) : ℝ :=\n  (((Finset.Icc 1 X).filter (fun n => h n = p)).card : ℝ) / (X : ℝ)\n∀ δ : {p : ℕ // p.Prime} → ℝ,\n  (∀ p : {p : ℕ // p.Prime},\n    Filter.Tendsto (frequency p.val) Filter.atTop (nhds (δ p))) →\n  HasSum δ (1 : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "da3945cf35a76702d1f7f044a43a94e58bd41811b747996fa3a776a4d2443ecb"
+  },
+  "target_id": "proposition"
+}
