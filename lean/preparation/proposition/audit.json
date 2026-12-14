@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=2 对应只有底数 2 的列表。n=1 给 h(1)=2。n=0 不进入任何分子，即使总函数在 n=0 上使用 Lean 的缺省下确界，也不会影响命题。",
+      "clause": "collective-threshold",
+      "conclusion": "h(n) 是原刊定义中使全列表最大公约数为一的最小端点。整列有共同素因子时该端点不合格。部分项可以共享因子，只要整列的最大公约数为一，该端点就合格。",
+      "definitions": "Finset.Icc 2 m 包含右端点，Finset.gcd 将同一个函数 a↦a^n−1 作用到全部底数后取一个最大公约数。自然数的 sInf 在该非空集合中给出最小元。",
+      "dependencies": "原刊第 199 页 Lemma 采用有限域中多项式根数上界。Mathlib 的区间有限集、gcd 的共同整除语义及自然数最小元解释支撑对应。",
+      "hypotheses": "正指数和底数至少为二保证自然数减一与原刊整数减一一致。m≥2 保证有底数，原刊引理确保可行候选存在。",
+      "nonvacuity": "若素数 q 整除从 2 到 n+1 的所有幂减一，则 q>n+1。模 q 的一至 n+1 共给出 n+1 个不同的 n 次单位根，违反次数界，故 m=n+1 可行。",
+      "quantifiers": "每个参与计数的 n 为正自然数。候选右端点是所有 m≥2 的自然数。对每个候选 m 遍历闭区间内的全部自然数底数 a。",
+      "scope_and_credit": "原刊第 199 页末段由 Erdős 定义 h。第 200 页另行引入的 H 用一对互素幂定义，所录归一化沿用此前的整列定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=1 时仅计算指数 1，p=2 时频率为一。X=0 时区间为空，实数除法总化给零，有限初项在趋向无穷时被忽略。",
+      "clause": "counting-frequency",
+      "conclusion": "对 X≥1，Lean 频率逐值等于双语公式里的计数除以截断。区间内选择 1≤n≤X 与原刊自然密度的正整数约定一致。",
+      "definitions": "先对闭区间有限集使用 h n=p 筛选，再取基数。基数与分母 X 都转到实数后作除法，正好给出双语分数中的比例。",
+      "dependencies": "有限区间及其筛选和基数来自 Mathlib，实数强制转换出现在除法两侧，因而比例保留小数及极限信息。",
+      "hypotheses": "原稿的截断为正整数 X，分母为全部正指数的个数 X。计算筛选时没有附加指数的奇偶、素性或其它限制。",
+      "nonvacuity": "每个正 X 的分子介于零和 X。不同 p 的纤维互斥，因此对任何有限素数集合求和，有限截断上的频率总和至多为一。",
+      "quantifiers": "频率同时由一个固定阈值 p 和自然数截断 X 决定，分子只扫描 1 到 X 的正指数。后续极限只推动 X，p 固定。",
+      "scope_and_credit": "原刊第 200 页的计数对象是整数指数中 h(n)=qₖ 的纤维。这里采用 1 至 X 的标准截断把原文的密度操作写明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 atTop 最终落在正数，排除 X=0 不改极限。若用从 0 到 X−1 的截断替代 1 到 X，分子最多相差一，比例极限相同。",
+      "clause": "density-limit",
+      "conclusion": "该极限当且仅当对应纤维具有指定的自然密度。实数为 Hausdorff 且自然数 atTop 非平凡，故同一纤维的极限值唯一。",
+      "definitions": "Tendsto 的 atTop 作用于频率的截断变量 X，nhds 指实数 δ p 的邻域滤子。p.val 取素数的自然数值用于阈值比较。",
+      "dependencies": "依赖固定阈值和频率、自然数 atTop 以及实数邻域与极限唯一性。外部 Set.HasDensity 定义用于核读截断差异。",
+      "hypotheses": "要求完整的普通极限。趋向无穷的截断无需沿子序列，也无需在不同素数之间取统一的收敛速度。",
+      "nonvacuity": "p=2 的纤维恰为指数 1，频率 1/X 趋于零，说明零确实可能出现。其他素数的极限存在性仍由前件提供。",
+      "quantifiers": "这里固定一个带有素性证明的 p 并考察所有充分大的自然数 X。对给定的 p，只使用它在密度族中的对应实数。",
+      "scope_and_credit": "Erdős 的 δₖ 指固定第 k 个素数的自然密度。Formal Conjectures 的公开声明只提出相应存在性，声明体为 sorry。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "量词包含素数二及其零密度，也包含可具有零密度的其他素数。有限多个素数或仅对密度为正的素数验收会遗漏原刊范围。",
+      "clause": "all-prime-densities",
+      "conclusion": "前件成立时必须证明整族和为一。若有任一素数缺少密度，条件命题并不要求证明该密度存在。逐项存在性是单独的归档子问。",
+      "definitions": "素数子类型使 p 恰遍历所有自然数素数，素性证明只约束索引。函数 δ 的第 p 项就是原刊按素数次序写作 δₖ 的值。",
+      "dependencies": "由自然数素数子类型、实数极限唯一性与逐点选择把每项存在配成一个函数。条件本身没有引入额外的外部定理。",
+      "hypotheses": "必须每个素数的真实极限都存在。逐点存在可选成一个函数，且各分量唯一。没有额外假设密度为正或总和已经收敛为一。",
+      "nonvacuity": "能为每个素数同时选定真实密度正是原刊的另一猜想。有限纤维的例子核实了部分前件，全部前件仍作为清楚写明的条件。",
+      "quantifiers": "外层全称量化所有素数到实数的函数 δ，前件内层全称量化每个素数 p。所有 p 引用同一族里的分量，频率极限各自计算。",
+      "scope_and_credit": "原刊末句并列提出密度存在和总和为一。本站字段提取后者作为条件目标，逐项存在性在同一清单下另有冻结题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个素数贡献为零与结论相容。对每个界 B，阈值超过 B 的频率极限等于一减去不超过 B 的素数密度和，故还须在 B 趋于无穷时使此余量为零。",
+      "clause": "prime-density-sum",
+      "conclusion": "证明冻结命题确立该上确界为一。否证需要给出每项确为极限的密度族，并证明和严格小于一。仅证明这族密度的任意有限和不超过一无法决定等号。",
+      "definitions": "实数 HasSum δ 1 断言有一个和且该和等于一。因每个 δ 是非负频率的极限，素数排序的前缀和与以有限素数集合为指标的部分和有同一极限。",
+      "dependencies": "Mathlib 的无条件 HasSum、实数完备性和非负性支撑与原刊级数的等价。素数取值以及纤维互斥来自上述 h 定义。",
+      "hypotheses": "条件是每个素数的密度都存在。由有限纤维互斥取极限，每个有限素数部分和介于零与一之间，因此实数中的非负部分和有上确界。",
+      "nonvacuity": "每个截断上的素数纤维合计覆盖全部指数。逐点取极限后，可能仍有正比例的指数落到任意固定阈值之外。等号要求这些比例随阈值上移趋于零。",
+      "quantifiers": "HasSum 在整个素数子类型上取有限子集的极限。按从小到大列出的前 k 个素数最终覆盖任意给定有限素数集，与原刊的 k≥1 指标对齐。",
+      "scope_and_credit": "Erdős 在第 200 页明确猜测 δₖ 的级数和为一。同段 εₖ 的未刊结论覆盖 A(n)。已定位的索引、开放声明与点态界没有解决 δₖ 的归一化。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b7379eddad69a162357f61d0fd0328bba84b0a0fdd032bc2fbe199d458f5a57",
+  "repository": "lean4human/L4H-20261214-021956-FD0B-ErdosCoprimalityThresholdPrimeDensitiesSumToOne",
+  "reviewer_operation": "site-review-TZWXt3t1luwWV-nOqNzsfm7OH5Brv3f1MJGWMJtuHfs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定出处为 Paul Erdős, Remarks on some problems in number theory, Mathematica Balkanica 4.32 (1974), 197–202。已核对 PDF 第 3、4 页即印刷第 199、200 页。第 200 页第 2 段末为 “I am sure that the density exists and ∑ₖ₌₁^∞ δₖ = 1.” 前句把 δₖ 定义为 h(n)=qₖ 的密度。同段此前关于 A(n)=qₖ 的 εₖ 是作者报告的未刊结果。冻结稿取原猜想中的归一化断言，以全部逐点极限存在为前件。若这些极限存在，逐点唯一且组成一个实数族，所以该前件保存了总和断言的全部输入。独立的密度存在性与本站命题合取等价于原刊两项断言。Erdős Problems 770 的索引题面保留密度存在性、发散与大素数判据三问，归一化的原始依据为原刊末句。",
+  "source_digest": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "da3945cf35a76702d1f7f044a43a94e58bd41811b747996fa3a776a4d2443ecb",
-      "source": {
-        "revision": "87f73349f17d6bd15cee92dad6d7838aa79d5698",
-        "path": "README.md",
-        "sha256": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section II, printed page 200, final assertion of the paragraph beginning “I proved (unpublished)”.",
-        "prior_credit": "Paul Erdős stated both the individual density conjecture and this normalization for the collective coprimality threshold.\n埃尔德什同时提出了整体互素阈值在各素数处的密度猜想及其总和等于一的猜想。"
-      },
       "reading": {
         "en": {
           "statement": "Suppose the natural density $\\delta_p$ exists for every prime $p$. Is $\\sum_{p\\,\\mathrm{prime}}\\delta_p=1$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于整体互素阈值的素数值密度之和为一的猜想",
           "value": "在各个素数值的密度都存在的条件下，这项猜想询问这些密度合计是否为一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 有 h(1)=2，且对 n≥2 底数 2 的幂减一大于一，因此 h=2 的集合只有一个元素，密度为零。X=0 的总化商是单点，对 atTop 极限无影响。n=0 始终排除在计数外。",
+        "correspondence": {
+          "conclusion": "HasSum δ 1 表示遍历素数的有限部分和趋于实数一。各密度非负，按第 k 个素数截出的前缀在有限素数子集间共尾，恢复原刊按 qₖ 排列的级数。",
+          "correspondence": "双语题面均使用每个素数、正指数、闭截断、全列表最大公约数和密度和为一。Lean 中的素数子类型、两个局部定义、Tendsto 前件及 HasSum 后件逐一对应。",
+          "definitions": "对正自然数指数 n，h(n) 是使闭区间底数 2 至 m 上的整列幂减一共同最大公约数为一的最小右端点。每个阈值等于 p 的指数集合在 1 到 X 内的计数除以 X 给出截断频率。",
+          "hypotheses": "外层遍历从素数子类型到实数的密度族，只对逐个素数都满足普通自然密度极限的一族要求结论。极限可取零，且对每个素数单独求极限。",
+          "reviewer": "site-review-TZWXt3t1luwWV-nOqNzsfm7OH5Brv3f1MJGWMJtuHfs",
+          "scope": "冻结命题是条件归一化。与逐素数密度存在的独立子问合取后，借逐点极限的唯一性恢复原刊该段末句的完整肯定断言。证明给出条件下的和为一，否证给出一族真实密度且其和小于一。",
+          "source_statement": "Erdős 1974 年原刊第二节第 199 页定义 h。印刷第 200 页第 2 段先写 h(n)=qₖ 的密度 δₖ 存在尚未证明，末句明确猜测密度存在及从第一个素数起的密度和为一。本站提取其中在逐项密度存在时总和为一的断言。"
+        },
+        "dependencies": "冻结文件导入 Mathlib，使用 Nat 上的 sInf、Finset.Icc 和 gcd、有限集筛选计数、实数除法、Filter.Tendsto 及 HasSum。原刊第 199 页的根数论证支撑阈值定义。外部的 Formal Conjectures 声明只用于范围比对。",
+        "domains": "底数、指数、最小端点与截断均用自然数。实际计数限定 1≤n≤X，趋向无穷的 X 最终为正。指标 p 遍历全部素数，密度、频率与和均为实数。",
+        "evidence": {
+          "audit_sha256": "455b38953a179d7d41fcdb224b60e56a8c5474223ec3ee821c26920217349b11",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b7379eddad69a162357f61d0fd0328bba84b0a0fdd032bc2fbe199d458f5a57"
+        },
+        "nonvacuity": "原刊第 199 页引理给每个正 n 的阈值提供 m=n+1。若最小阈值 m 是合数，其真因子已出现在此前的底数区间，先前的公因子也整除 m 的幂减一，矛盾。因而素数阈值覆盖所有正指数。逐项密度同时存在正是原刊另一子问。",
+        "preparer": "site-publication-87f73349f17d6bd15cee92dad6d7838aa79d5698",
+        "reviewer": "site-review-TZWXt3t1luwWV-nOqNzsfm7OH5Brv3f1MJGWMJtuHfs",
+        "source_sha256": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8",
+        "target_digest": "da3945cf35a76702d1f7f044a43a94e58bd41811b747996fa3a776a4d2443ecb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed page 200, final assertion of the paragraph beginning “I proved (unpublished)”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős stated both the individual density conjecture and this normalization for the collective coprimality threshold.\n埃尔德什同时提出了整体互素阈值在各素数处的密度猜想及其总和等于一的猜想。",
+        "revision": "87f73349f17d6bd15cee92dad6d7838aa79d5698",
+        "sha256": "b5806e606eafb8a2a8bbb6dbe4ba645ed15567a3bea7d7e84c1fca3b8ac19eb8"
+      },
+      "state": "ready",
+      "target_digest": "da3945cf35a76702d1f7f044a43a94e58bd41811b747996fa3a776a4d2443ecb"
     }
   }
 }
